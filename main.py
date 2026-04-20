@@ -49,6 +49,8 @@ while curr != start:
     path.append(curr)
     curr = parent[curr[0]][curr[1]]
 
+path += [start]
+
 print(list(reversed(path)))
 
 pygame.init()
