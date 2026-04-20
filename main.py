@@ -34,9 +34,22 @@ def bfs(g, start=(1, 2), end=(6, 9)):
     return dist, parent
 
 
-dist, parent = bfs(grid)
+def draw_path(path):
+    pass
+
+
+start = (1, 2)
+end = (6, 9)
+dist, parent = bfs(grid, start, end)
 print(dist[6][9])
 
+path = []
+curr = end
+while curr != start:
+    path.append(curr)
+    curr = parent[curr[0]][curr[1]]
+
+print(list(reversed(path)))
 
 pygame.init()
 
@@ -54,6 +67,9 @@ while running:
 
     screen_size = screen.get_size()
 
+    points = [((x - 1) * screen_size[0] // m + screen_size[0] // m / 2,
+               (y - 1) * screen_size[1] // n + screen_size[0] // n / 2) for y, x in path]
+
     screen.fill((0, 0, 0))
 
     x = 0
@@ -66,6 +82,14 @@ while running:
             x += screen_size[0] // m
         x = 0
         y += screen_size[1] // n
+
+    pygame.draw.rect(screen, (255, 0, 0), (start[1] * screen_size[0] // m - screen_size[0] // m,
+                                           start[0] * screen_size[0] // n - screen_size[0] // n,
+                                           screen_size[0] // m, screen_size[1] // n))
+    pygame.draw.rect(screen, (255, 0, 0), (end[1] * screen_size[0] // m - screen_size[0] // m,
+                                           end[0] * screen_size[0] // n - screen_size[0] // n,
+                                           screen_size[0] // m, screen_size[1] // n))
+    pygame.draw.lines(screen, (255, 0, 0), False, points, width=10)
 
     pygame.display.flip()
 
